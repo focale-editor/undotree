@@ -1,0 +1,35 @@
+name: undotree
+description: Command history for Dart with branching undo and redo, asynchronous navigation, edit merging and memory limits.
+version: 0.1.0
+homepage: https://github.com/focale-editor/undotree
+repository: https://github.com/focale-editor/undotree
+
+topics:
+  - undo
+  - redo
+  - history
+  - commands
+  - editor
+
+screenshots:
+  - description: 'UndoTree package illustration. One edit forks into two alternative histories.'
+    path: screenshots/overview.png
+
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+
+dependencies:
+  equatable: ^3.0.0
+  meta: ^1.19.0
+
+dev_dependencies:
+  checks: ^0.4.0
+  lints: ^6.1.0
+  test: ^1.32.0
+  release: ^0.2.0
+
+release:
+  changelog:
+    header: '# 📰 UndoTree changelog'
+    defaultIgnoredTypes: ['test']
+    defaultIgnoredScopes: ['repo', 'docs', 'version', 'deps', 'tools']
