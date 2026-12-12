@@ -4,22 +4,30 @@
 
 # UndoTree
 
-UndoTree records reversible edits in Dart. Keep a familiar undo stack or let users revisit alternative edits after undoing and branching. Your application supplies the document and the code that applies each change.
+UndoTree is an undo history for Dart applications. It can behave like a familiar undo stack, or keep alternative edits as branches so that users can return to work they undid.
+
+The history never touches your document. You apply each command yourself, and UndoTree tells you which commands to revert or reapply as the user moves through the history. It is written in pure Dart, so it works in Flutter applications, on the server and in command-line tools.
 
 ## Supported features
 
-- Linear undo and redo or a tree of alternative histories.
-- Synchronous and asynchronous movement through the lowest common ancestor.
-- Stable positions, labels, parent indices and preferred redo paths.
-- Merging, resource disposal and limits by entry count or memory usage.
+- Linear undo and redo, or a tree that keeps every alternative created after an undo.
+- Navigation to any entry, synchronously or asynchronously, through the closest common ancestor.
+- Stable positions, labels and parent indices for drawing a history panel, with a preferred redo path in each branch.
+- Policies that merge consecutive edits, release the resources of discarded commands and cap the history by entry count or memory.
 
-## Getting started
+## Installation
+
+Add UndoTree to a Dart project:
 
 ```sh
 dart pub add undotree
 ```
 
-Run this complete example with the Dart VM.
+For a Flutter project, use `flutter pub add undotree` instead.
+
+## Usage
+
+This complete program adds numbers to a counter, undoes the last addition, makes a different one, then returns to the first branch:
 
 ```dart
 import 'package:undotree/undotree.dart';
@@ -44,11 +52,16 @@ void main() {
 }
 ```
 
-See the [usage guide](docs/usage.md) for details and limits.
+It prints `Value 5, parents [0, 1, 1]`: the additions of 3 and 7 both follow the addition of 2. In an application, a command describes an edit, and the `revert` and `apply` callbacks update your document.
 
-## Example
+## More documentation
 
-Run the [example](example/undotree_example.dart) from a local checkout.
+- [Usage guide](docs/usage.md): recording and merging changes, asynchronous navigation, memory limits and follow-up commands.
+- [API reference](https://pub.dev/documentation/undotree/latest/)
+
+## Example and development
+
+The [example](example/undotree_example.dart) contains the program above. Run it from a local checkout:
 
 ```sh
 dart pub get
